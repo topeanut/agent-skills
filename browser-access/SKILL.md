@@ -15,7 +15,7 @@ Two browser MCPs are available. **Default to Claude in Chrome (`mcp__claude-in-c
 
 > 한글: 브라우저 MCP는 두 가지입니다. **기본은 Claude in Chrome (`mcp__claude-in-chrome__*`)**. Chrome DevTools MCP (`mcp__chrome-devtools__*`)는 그것만 가능한 계측 작업이거나 Claude in Chrome을 쓸 수 없을 때만 사용하세요.
 >
-> **Claude in Chrome을 우선하는 이유:** 사용자의 실제 Chrome 프로필에 붙습니다. 쿠키·세션이 이미 있으므로 인증이 필요한 페이지가 그냥 열립니다 — `--remote-debugging-port` 재시작도, 로그인 절차도 불필요.
+> **Claude in Chrome을 우선하는 이유:** 사용자의 실제 Chrome 프로필에 붙습니다. 쿠키, 세션이 이미 있으므로 인증이 필요한 페이지가 그냥 열립니다 — `--remote-debugging-port` 재시작도, 로그인 절차도 불필요.
 >
 > **핵심 원칙:** 인증 상태는 브라우저에 존재합니다. 로그인은 사용자가 직접 수행하고, Claude는 결과만 확인합니다.
 
@@ -40,8 +40,8 @@ Rule of thumb: **driving the page → Claude in Chrome. Measuring the page → C
 
 > 한글: 판단 기준 — **페이지를 조작하면 Claude in Chrome, 페이지를 계측하면 Chrome DevTools.**
 >
-> Claude in Chrome: 페이지 열기/클릭/입력/폼, 스크린샷, DOM·텍스트 읽기, 콘솔·네트워크 확인, 로그인 필요한 모든 것, GIF 녹화.
-> Chrome DevTools: 성능 트레이스, Core Web Vitals, 힙 스냅샷, Lighthouse, 디바이스 에뮬레이션·스로틀링, 요청별 상세 타이밍, 그리고 Claude in Chrome을 못 쓸 때의 폴백.
+> Claude in Chrome: 페이지 열기/클릭/입력/폼, 스크린샷, DOM/텍스트 읽기, 콘솔/네트워크 확인, 로그인 필요한 모든 것, GIF 녹화.
+> Chrome DevTools: 성능 트레이스, Core Web Vitals, 힙 스냅샷, Lighthouse, 디바이스 에뮬레이션/스로틀링, 요청별 상세 타이밍, 그리고 Claude in Chrome을 못 쓸 때의 폴백.
 
 ## Primary Path: Claude in Chrome
 
@@ -130,7 +130,7 @@ claude mcp add -s user chrome-devtools -- npx -y chrome-devtools-mcp@latest --au
 
 Run `claude mcp` with `ANTHROPIC_API_KEY` unset when the session uses an API key. If the registered mode already matches the answer, skip the re-register.
 
-> 한글: 세션에서 DevTools를 처음 쓰기 전에 **auto-connect 모드를 쓸지 사용자에게 한 번 묻습니다.** 임의로 고르지 않습니다. `--auto-connect`는 사용자가 쓰는 크롬(144+)에 붙어 같은 프로필·로그인·탭을 씁니다(`chrome://inspect/#remote-debugging`에서 켬). 플래그 없이 등록하면 별도 프로필의 새 크롬을 띄웁니다(로그인 없음). 모드는 MCP 등록에 고정되므로 바꾸려면 다시 등록하고 세션을 재시작합니다. API 키 세션이면 `claude mcp`는 `ANTHROPIC_API_KEY`를 빼고 실행합니다. 이미 원하는 모드로 등록돼 있으면 재등록하지 않습니다.
+> 한글: 세션에서 DevTools를 처음 쓰기 전에 **auto-connect 모드를 쓸지 사용자에게 한 번 묻습니다.** 임의로 고르지 않습니다. `--auto-connect`는 사용자가 쓰는 크롬(144+)에 붙어 같은 프로필, 로그인, 탭을 씁니다(`chrome://inspect/#remote-debugging`에서 켬). 플래그 없이 등록하면 별도 프로필의 새 크롬을 띄웁니다(로그인 없음). 모드는 MCP 등록에 고정되므로 바꾸려면 다시 등록하고 세션을 재시작합니다. API 키 세션이면 `claude mcp`는 `ANTHROPIC_API_KEY`를 빼고 실행합니다. 이미 원하는 모드로 등록돼 있으면 재등록하지 않습니다.
 
 ### Connection Check
 
@@ -239,9 +239,9 @@ After the user confirms login:
 
 > 한글: **인증 실패 대응.** Claude in Chrome에서는 세션이 이미 로드되어 있어 드뭅니다. 그래도 발생하면(로그아웃, 세션 만료, 다른 프로필) 또는 DevTools 폴백 경로라면:
 >
-> 1. **감지** — 스크린샷에 로그인 페이지, 401/403 응답, 콘솔의 `Unauthorized`·`Session expired`·`Invalid token`, `/login` 리디렉션.
+> 1. **감지** — 스크린샷에 로그인 페이지, 401/403 응답, 콘솔의 `Unauthorized`, `Session expired`, `Invalid token`, `/login` 리디렉션.
 > 2. **인증 방식 확인** — 멈추고, 매번 물어보세요. 절대 가정 금지. 대화에서 자격 증명(비밀번호, 토큰)을 직접 다루지 마세요.
-> 3. **브라우저 로그인 안내** — OAuth·폼이면 브라우저 창에서 직접 로그인 요청. 쿠키/세션이면 DevTools → Application → Cookies → 값 복사 경로 안내, 민감한 토큰은 채팅에 요청하지 말고 브라우저에 직접 붙여넣도록.
+> 3. **브라우저 로그인 안내** — OAuth/폼이면 브라우저 창에서 직접 로그인 요청. 쿠키/세션이면 DevTools → Application → Cookies → 값 복사 경로 안내, 민감한 토큰은 채팅에 요청하지 말고 브라우저에 직접 붙여넣도록.
 > 4. **검증** — 스크린샷으로 로그인 화면 없음 확인 → 콘솔에 인증 오류 없음 확인 → 원래 도구 호출 재시도.
 
 ## Avoid Rabbit Holes
@@ -254,7 +254,7 @@ Stop and ask the user for guidance when:
 
 Explain what you attempted, what went wrong, and ask how to proceed. Do not retry the same failing action or wander into unrelated pages.
 
-> 한글: 다음 상황이면 멈추고 사용자에게 물어보세요 — 도구 호출이 2~3회 연속 실패, 확장/MCP 무응답, 요소가 클릭·입력에 반응 없음, 페이지 로드 실패·타임아웃. 시도한 것과 실패 내용을 설명하고 진행 방법을 확인하세요. 같은 실패 동작 반복이나 무관한 페이지 탐색 금지.
+> 한글: 다음 상황이면 멈추고 사용자에게 물어보세요 — 도구 호출이 2~3회 연속 실패, 확장/MCP 무응답, 요소가 클릭/입력에 반응 없음, 페이지 로드 실패/타임아웃. 시도한 것과 실패 내용을 설명하고 진행 방법을 확인하세요. 같은 실패 동작 반복이나 무관한 페이지 탐색 금지.
 
 ## Security Boundaries
 
@@ -284,7 +284,7 @@ Explain what you attempted, what went wrong, and ask how to proceed. Do not retr
 | Asking for a password or token in chat | Guide to the browser window instead |
 
 > 한글: 자주 하는 실수 —
-> 습관적으로 Chrome DevTools 사용(기본은 Claude in Chrome, DevTools는 계측·폴백) / `claude-in-chrome` 스킬 실행 전에 도구 호출 / 도구마다 `ToolSearch` 개별 호출(하나로 묶을 것) / `tabs_context_mcp` 확인 없이 탭 생성 / Claude in Chrome 작업인데 `--remote-debugging-port`로 Chrome 재시작(그 플래그는 DevTools 폴백 전용) / `confirm()` 다이얼로그 여는 버튼 클릭(확장 멈춤) / 확인 없이 인증 오류 후 재시도 / 세션 기반일 수 있는데 OAuth로 가정 / 채팅에서 비밀번호·토큰 요청.
+> 습관적으로 Chrome DevTools 사용(기본은 Claude in Chrome, DevTools는 계측/폴백) / `claude-in-chrome` 스킬 실행 전에 도구 호출 / 도구마다 `ToolSearch` 개별 호출(하나로 묶을 것) / `tabs_context_mcp` 확인 없이 탭 생성 / Claude in Chrome 작업인데 `--remote-debugging-port`로 Chrome 재시작(그 플래그는 DevTools 폴백 전용) / `confirm()` 다이얼로그 여는 버튼 클릭(확장 멈춤) / 확인 없이 인증 오류 후 재시도 / 세션 기반일 수 있는데 OAuth로 가정 / 채팅에서 비밀번호/토큰 요청.
 
 ## Workflow
 
@@ -313,4 +313,4 @@ Browser task
             └── 2–3 failures in a row? → stop, report, ask user
 ```
 
-> 한글: 브라우저 작업 → 성능 트레이스·힙·Lighthouse·에뮬레이션·상세 타이밍이면 Chrome DevTools(auto-connect 여부 확인 → 연결 확인 후 실행). 그 외 전부 Claude in Chrome → `claude-in-chrome` 스킬 실행 → ToolSearch 한 번에 도구 로드 → `tabs_context_mcp` 확인 후 탭 생성 → 작업 수행. 사이트 권한 차단 시 설명·요청·대기·재시도 / 인증 오류 시 방식 확인·로그인 안내·스크린샷 검증·재시도 / Claude in Chrome 불가 시 DevTools 폴백(auto-connect 여부 먼저 질문) / 2~3회 연속 실패 시 중단하고 사용자에게 보고.
+> 한글: 브라우저 작업 → 성능 트레이스, 힙, Lighthouse, 에뮬레이션, 상세 타이밍이면 Chrome DevTools(auto-connect 여부 확인 → 연결 확인 후 실행). 그 외 전부 Claude in Chrome → `claude-in-chrome` 스킬 실행 → ToolSearch 한 번에 도구 로드 → `tabs_context_mcp` 확인 후 탭 생성 → 작업 수행. 사이트 권한 차단 시 설명, 요청, 대기, 재시도 / 인증 오류 시 방식 확인, 로그인 안내, 스크린샷 검증, 재시도 / Claude in Chrome 불가 시 DevTools 폴백(auto-connect 여부 먼저 질문) / 2~3회 연속 실패 시 중단하고 사용자에게 보고.

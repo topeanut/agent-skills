@@ -8,7 +8,7 @@ description: Use when a PR is open and the user wants to be told when it is appr
 ## Overview
 Poll the PR with the bundled script in the background, and when it fires, handle the review, push, and start a new poll. Code changes are the answer to a review. Reply only when there is no code change.
 
-> 한글: 동봉 스크립트로 PR을 백그라운드 폴링하고, 신호가 오면 리뷰를 반영·push한 뒤 다시 폴링한다. 리뷰에 대한 답은 코드 수정이다. 답글은 코드를 고치지 않은 경우에만 단다.
+> 한글: 동봉 스크립트로 PR을 백그라운드 폴링하고, 신호가 오면 리뷰를 반영해 push한 뒤 다시 폴링한다. 리뷰에 대한 답은 코드 수정이다. 답글은 코드를 고치지 않은 경우에만 단다.
 
 ## Start a poll
 Run in the background from the repo's worktree:
@@ -47,7 +47,7 @@ A request of the form "리뷰 오면 대응" authorizes fixing and pushing revie
   - On a review body or a general PR comment: `gh pr comment <PR> --body '…'`
 - When the user asked for no replies at all, that overrides this.
 
-> 한글: 지적마다 코드로 확인하고, 맞으면 고치고 → 체크 → 커밋 → push → 새 폴링. 코드를 고친 지적엔 답글을 달지 않는다. 고치지 않은 지적(틀린 지적·이미 반영됨·범위 밖·질문)에만 해당 스레드에 이유를 한두 문장으로 단다. 사용자가 답글 금지를 말했으면 그게 우선이다.
+> 한글: 지적마다 코드로 확인하고, 맞으면 고치고 → 체크 → 커밋 → push → 새 폴링. 코드를 고친 지적엔 답글을 달지 않는다. 고치지 않은 지적(틀린 지적, 이미 반영됨, 범위 밖, 질문)에만 해당 스레드에 이유를 한두 문장으로 단다. 사용자가 답글 금지를 말했으면 그게 우선이다.
 
 ### Report after each round
 Tell the user: the review time, each finding with how it was handled (fixed in `<sha>` / replied because …), check results, and that the next poll is running.

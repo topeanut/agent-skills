@@ -23,7 +23,7 @@ Adjust these to your team's conventions. If the repo's CLAUDE.md / CONTRIBUTING.
 
 Some repos deploy dev from a different branch (e.g. `test`, `staging`). Some deploy with a command instead of a merge (e.g. `npm run deploy:dev`); in that case run that command in step 2 instead of the merge.
 
-> 한글: 위 값은 팀 규칙에 맞게 바꾼다. 레포의 CLAUDE.md/CONTRIBUTING.md에 정의돼 있으면 그것을 따른다. 모르면 1단계 전에 사용자에게 한 번 묻는다. 개발서버 배포 브랜치가 `test`·`staging`이거나, 머지 대신 배포 명령을 쓰는 레포라면 2단계에서 그 방식을 쓴다.
+> 한글: 위 값은 팀 규칙에 맞게 바꾼다. 레포의 CLAUDE.md/CONTRIBUTING.md에 정의돼 있으면 그것을 따른다. 모르면 1단계 전에 사용자에게 한 번 묻는다. 개발서버 배포 브랜치가 `test`/`staging`이거나, 머지 대신 배포 명령을 쓰는 레포라면 2단계에서 그 방식을 쓴다.
 
 ## Workflow
 
@@ -128,6 +128,6 @@ EOF
 - If `gh` is not authenticated, run `gh auth login` first
 
 > 한글:
-> - PR base는 `<BASE>`이며 `<DEV_BRANCH>`가 아니다
+> - 컨벤션의 base, 브랜치 규칙을 정확히 지킨다(이슈 키 없으면 자동 close하는 팀도 있음).
 > - 브랜치명에 티켓 키를 강제하는 레포(없으면 봇이 자동 close)라면 `<TICKET>`을 반드시 넣는다
 > - `gh` 미인증 시 먼저 `gh auth login` 실행
