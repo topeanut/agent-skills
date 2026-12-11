@@ -16,10 +16,13 @@ end=$(( $(date +%s) + MAX_MIN * 60 ))
 fails=0
 while [ "$(date +%s)" -lt "$end" ]; do
   # The decision is made inside jq so the shell never has to split a value (zsh does not word-split).
-  state=$(gh pr view "$PR" --json state,reviewDecision,reviews --jq "
-    if .state != \"OPEN\" then .state
-    elif .reviewDecision == \"APPROVED\" then \"APPROVED\"
-    elif ([.reviews[] | select(.submittedAt > \"$SINCE\" and .author.login != \"$ME\")] | length) > 0 then \"REVIEW\"
+  # Only reviews after SINCE count. reviewDecision alone is not enough: a repo that does not dismiss stale approvals
+  # keeps an approval given before the latest push, which would end the poll at once with nothing new.
+  state=$(gh pr view "$PR" --json state,reviews --jq "
+    [.reviews[] | select(.submittedAt > \"$SINCE\" and .author.login != \"$ME\")] as \$new
+    | if .state != \"OPEN\" then .state
+    elif (\$new | map(select(.state == \"APPROVED\")) | length) > 0 then \"APPROVED\"
+    elif (\$new | length) > 0 then \"REVIEW\"
     else \"WAIT\" end" 2>&1)
   if [ "$state" = "WAIT" ]; then
     # Inline review comments + general PR (issue) comments, excluding mine.

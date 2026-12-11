@@ -61,4 +61,4 @@ Tell the user: the review time, each finding with how it was handled (fixed in `
 | Poller died, and the agent says it is "still waiting" | Read the heartbeat before saying anything about status |
 | Fix pushed, but the old `since` is kept, so the new review is ignored or the old one re-fires | Start a new poll with no `since` after each push |
 | Fixing a bot finding without checking it against the code | Verify first, and reply with the reason when it is wrong |
-| Looking only at `reviewDecision` (it stays `CHANGES_REQUESTED` across rounds) | The script counts reviews and inline comments after `since` |
+| Looking only at `reviewDecision` (it stays `CHANGES_REQUESTED` across rounds, and stays `APPROVED` after a push when the repo does not dismiss stale approvals) | The script counts only reviews and comments after `since`; an approval counts only if it came after `since` |
